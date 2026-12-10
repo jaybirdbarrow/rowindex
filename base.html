@@ -222,6 +222,7 @@ footer .fr{margin-left:auto;letter-spacing:.14em;text-transform:uppercase;font-s
 .tx-twelve-photo{background-image:url("/img/badge-09-twelve.webp");background-size:cover;background-position:center top}
 .tx-ted-photo{background-image:url("/img/badge-10-ted.webp");background-size:cover;background-position:center top}
 .tx-oxman-photo{background-image:url("/img/badge-11-oxman.webp");background-size:cover;background-position:center top}
+.tx-berggruen-photo{background-image:url("/img/badge-14-berggruen.webp");background-size:cover;background-position:center top}
 .tx-intercept-photo{background-image:url("/img/badge-13-intercept.webp");background-size:cover;background-position:center top}
 .tx-climate-trace-photo{background-image:url("/img/badge-12-climate-trace.webp");background-size:cover;background-position:center top}
 
@@ -766,13 +767,6 @@ body.notes .note{display:block}
 <section class="section" id="drops"><div class="wrap">
   <div class="shead"><span class="micro">Latest</span><h2>New to the list</h2><a class="right" href="#index">All 99 →</a></div>
   <div class="drops">
-    <a class="drop" data-go="org-oxman">
-      <div class="cover photo tx-oxman-photo">
-        <div class="seat dark">Seat 11 · Climate</div>
-        <div class="wm"></div>
-      </div>
-      <div class="dropmeta"><span class="b">Seated</span><span class="r fut-line" data-seat="11"></span></div>
-    </a>
     <a class="drop" data-go="org-trace">
       <div class="cover photo tx-climate-trace-photo">
         <div class="seat dark">Seat 12 · Climate</div>
@@ -786,6 +780,13 @@ body.notes .note{display:block}
         <div class="wm"></div>
       </div>
       <div class="dropmeta"><span class="b">Seated</span><span class="r fut-line" data-seat="13"></span></div>
+    </a>
+    <a class="drop" data-go="org-berggruen">
+      <div class="cover photo tx-berggruen-photo">
+        <div class="seat">Seat 14 · Method</div>
+        <div class="wm"></div>
+      </div>
+      <div class="dropmeta"><span class="b">Seated</span><span class="r fut-line" data-seat="14"></span></div>
     </a>
   </div>
 </div></section>
@@ -1293,6 +1294,47 @@ body.notes .note{display:block}
 </section>
 
 <!-- ============================================================ -->
+<!-- TEAM PAGE · SEAT 14 · BERGGRUEN INSTITUTE -->
+<!-- ============================================================ -->
+<section class="view" id="v-org-berggruen">
+
+  <span class="orgback" data-go="index">&larr; The row99</span>
+
+  <div class="org-header">
+    <div class="cover tx-method org-cover-strip">
+      <div class="seat-badge">
+        <span class="b1">Seat</span>
+        <span class="b2">14</span>
+      </div>
+      <div class="org-name-block">
+        <h1>Berggruen Institute</h1>
+        <div class="chline">Arena 06 &middot; <a data-go="rooting" data-hash="method">Method</a></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="org-future fut-line" data-seat="14"></p>
+
+  <div class="org-body">
+    <div class="vid" data-video="/video/berggruen.mp4" style="background-image:url(/img/badge-14-berggruen.webp)">
+      <div class="pwrap">
+        <div class="pcircle"></div>
+        <div class="vlabel">The induction &middot; 2m</div>
+      </div>
+    </div>
+    <div class="org-col">
+      <div class="card obcard">
+        <h4>Why the seat</h4>
+        <p>All we hear about is the explosion of intelligence at our fingertips. Intelligence is our ability to solve problems. Wisdom is knowing which problems to solve, and why. Universities, think tanks and businesses each hold a piece of that, but they sit on separate islands, with different priorities, incentives and ways of talking.</p>
+        <p>Berggruen set out in 2010 to bridge those islands. It brings former world leaders, Nobel Prize-winning economists, philosophers and technologists together, and gives them the time, resources and freedom to question the systems at the heart of society. And you get a front-row seat: some of the best content I've seen on who should benefit from the wealth AI creates and how democracy adapts to new technology. Inventing the future is one job. Figuring out what kind of future is worth inventing is another, and we need people doing both.</p>
+      </div>
+      <div class="org-tags" data-seat="14"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
 <!-- VIEW · THE OUTCOMES (built at load from OUTCOMES) -->
 <!-- ============================================================ -->
 <section class="view" id="v-rooting">
@@ -1450,7 +1492,8 @@ const ROUTES = {
   "org-ted":"/ted",
   "org-oxman":"/oxman",
   "org-trace":"/climate-trace",
-  "org-intercept":"/intercept"
+  "org-intercept":"/intercept",
+  "org-berggruen":"/berggruen-institute"
 };
 const TITLES = {
   index:"row — the row99", rooting:"The outcomes · row99",
@@ -1606,7 +1649,8 @@ const SEATED={
  10:{n:"TED",b:"method"},
  11:{n:"Oxman",b:"climate",dark:true},
  12:{n:"Climate TRACE",b:"climate",dark:true},
- 13:{n:"Intercept",b:"method",dark:true}
+ 13:{n:"Intercept",b:"method",dark:true},
+ 14:{n:"Berggruen Institute",b:"method"}
 };
 /* THE FUTURE LINES. Each one finishes "A world where…" and is written here only:
    the hero reel, the index cards, the drop cards and the team pages all read it.
@@ -1624,7 +1668,8 @@ const FUTURES=[
  {s:10, n:"TED", f:"an idea from anywhere can find the people who’ll build it"},
  {s:11, n:"Oxman", f:"what we build is grown, not stripped from the earth"},
  {s:12, n:"Climate TRACE", f:"you can look up what the factory down the road emits"},
- {s:13, n:"Intercept", f:"colds and flu stop going around every winter"}
+ {s:13, n:"Intercept", f:"colds and flu stop going around every winter"},
+ {s:14, n:"Berggruen Institute", f:"we figure out which future is worth inventing"}
 ];
 /* WHAT WE'RE ROOTING FOR. One list per arena. t = the seats tagged to that outcome
    (many-to-many, optional: a team doesn't need an outcome to be seated, and an
@@ -1664,7 +1709,7 @@ const OUTCOMES={
   {n:"People can tell what's real", e:"AI-generated content is labeled, deepfakes are identifiable, and media literacy is common enough to slow coordinated misinformation.", t:[6]}
  ],
  method:[
-  {n:"New institutions get built when the old ones stall", e:"When an existing institution isn't fit for a modern context, someone builds the replacement.", t:[1]},
+  {n:"New institutions get built when the old ones stall", e:"When an existing institution isn't fit for a modern context, someone builds the replacement.", t:[1,14]},
   {n:"Money stops being the obstacle", e:"Lack of capital stops being the reason good work doesn't happen.", t:[1,2,7]},
   {n:"Long shots get built", e:"Ideas too early or too risky for a normal budget get patient money and an honest test, and the ones that work get a path out of the lab.", t:[7,13]},
   {n:"Talent finds the important work", e:"People have the visibility and financial incentive to work on the world's most important problems.", t:[3]}
@@ -1683,7 +1728,8 @@ const ORGPAGE={
  10:"org-ted",
  11:"org-oxman",
  12:"org-trace",
- 13:"org-intercept"
+ 13:"org-intercept",
+ 14:"org-berggruen"
 };
 const IMGS={
  1:"/img/badge-01-helena.webp",
@@ -1698,7 +1744,8 @@ const IMGS={
  10:"/img/badge-10-ted.webp",
  11:"/img/badge-11-oxman.webp",
  12:"/img/badge-12-climate-trace.webp",
- 13:"/img/badge-13-intercept.webp"
+ 13:"/img/badge-13-intercept.webp",
+ 14:"/img/badge-14-berggruen.webp"
 };
 
 const pad2 = n => String(n).padStart(2, "0");
@@ -1769,6 +1816,8 @@ document.getElementById("seatCount").textContent=Object.keys(SEATED).length;
   fit();
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   let rz; window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fit,120);});
+  // a page that opens on a team page has a hidden hero, so fit again once the reel gets a size
+  if(window.ResizeObserver){ let lastW=reel.clientWidth; new ResizeObserver(()=>{ const w=reel.clientWidth; if(w!==lastW){ lastW=w; if(w) fit(); } }).observe(reel); }
 
   const SPEED=20;          // px per second
   const HOLD=2500;         // ms the reel waits after the reader scrolls it

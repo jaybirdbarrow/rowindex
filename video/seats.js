@@ -77,5 +77,11 @@ const SEATS={
   "a": "Method",
   "dark": true,
   "img": "../img/badge-13-intercept.webp"
+ },
+ "14": {
+  "n": "Berggruen Institute",
+  "a": "Method",
+  "dark": false,
+  "img": "../img/badge-14-berggruen.webp"
  }
 };
