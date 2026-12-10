@@ -1,7 +1,9 @@
-/anthropic    /            301
 /data-org    /            301
 /axios    /            301
 /elemental-impact    /            301
 /emerson-collective    /            301
 /project-liberty    /            301
+/anthropic    /            301
+/arenas    /outcomes    301
+/arenas/:arena    /outcomes#:arena    301
 /*    /base.html   200
