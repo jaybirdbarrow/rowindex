@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>row index scroll</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<!--
+  Series open, 4 seconds, 9:16. Plays under "welcome to part X of a series
+  ranking the teams solving the world's hardest problems."
+
+  A phone-style flick through the seated badges, a soft stop on the featured
+  team, a tap (the site's own tap ripple), and that badge lifts forward.
+  The band under the header stays clear for a hook overlay.
+
+    scroll.html              press space (or click) to play
+    scroll.html?auto=1       play on load
+    scroll.html?t=3.2        freeze on one moment (for checking a frame)
+
+  Change the lineup or the featured team in LINEUP below. The last entry is
+  the one that gets tapped. Render with ./video/render-scroll.sh.
+-->
+<style>
+:root{--bg:#fbfcfd;--ink:#0d1b2a;--dim:#5b6b7a;--faint:#93a3b1;--bluedeep:#3D8EC4;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter','Helvetica Neue',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:var(--bg);overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;cursor:none}
+body.idle{cursor:default}
+#stage{position:fixed;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+
+.head{position:absolute;left:60px;right:60px;top:84px;display:flex;align-items:center;justify-content:space-between;z-index:20}
+.head img{height:46px;display:block}
+.count{display:flex;align-items:baseline;gap:14px}
+.count .n{font-family:var(--serif);font-weight:300;font-size:64px;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.count .n span{color:var(--faint)}
+.count .n b{font-weight:300;display:inline-block}
+.count .l{font-size:15px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+
+/* the list sits under the hook band and fades in at its top edge */
+#list{position:absolute;left:0;right:0;top:560px;bottom:0;
+  --m:110px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--m));mask-image:linear-gradient(to bottom,transparent 0,#000 var(--m))}
+.card{position:absolute;left:160px;top:0;width:760px;height:950px;will-change:transform,opacity}
+.cv{position:absolute;inset:0;border-radius:9px;overflow:hidden;background-size:cover;background-position:center top;
+  box-shadow:0 4px 12px rgba(13,27,42,.07),0 50px 100px -50px rgba(13,27,42,.4)}
+.seat{position:absolute;left:56px;top:52px;font-family:var(--serif);font-size:33px;letter-spacing:.06em;color:rgba(255,255,255,.85);z-index:2}
+.dark .seat{color:rgba(13,27,42,.85)}
+
+/* the site's tap feedback, at stage scale */
+.tap{position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:5;opacity:0}
+.tap.dot{width:110px;height:110px;background:radial-gradient(circle,rgba(255,255,255,.9) 0 24%,rgba(255,255,255,.4) 42%,rgba(255,255,255,0) 70%)}
+.tap.ring{width:40px;height:40px;border:4px solid rgba(255,255,255,.85);box-shadow:0 0 22px rgba(120,180,255,.5)}
+.tap.ring.r2{border-color:rgba(170,205,255,.6);box-shadow:none}
+
+#hint{position:fixed;left:16px;bottom:14px;font:500 12px/1.4 var(--sans);color:var(--faint);letter-spacing:.04em}
+body.recording #hint{display:none}
+</style>
+</head>
+<body class="idle">
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="0" y="-20%" width="100%" height="140%"><feGaussianBlur id="mbk" stdDeviation="0 0"/></filter></svg>
+<div id="stage">
+  <div class="head">
+    <img src="../img/wordmark.png" alt="row">
+    <div class="count"><div class="n" id="n"></div><div class="l">Indexed</div></div>
+  </div>
+  <div id="list"></div>
+</div>
+<div id="hint">space to play</div>
+
+<script>
+// seat, label, badge, dark (light badge, so the seat label runs dark)
+const LINEUP=[
+  {s:1,  a:"Method",    img:"../img/badge-01-helena.webp", dark:true},
+  {s:2,  a:"Climate",   img:"../img/badge-02-stripe.webp"},
+  {s:7,  a:"Method",    img:"../img/badge-07-x.webp"},
+  {s:10, a:"Method",    img:"../img/badge-10-ted.webp"},
+  {s:5,  a:"Democracy", img:"../img/badge-05-ddl.webp", dark:true},
+  {s:12, a:"Climate",   img:"../img/badge-12-climate-trace.webp", dark:true},
+  {s:13, a:"",          img:"badge-intercept-hd.webp"}            // tapped
+];
+const COUNT_FROM=12, COUNT_TO=13;  // the counter ticks up when the new team is tapped
+
+const DUR=4;
+const H=950, GAP=48, STEP=H+GAP;
+const REST=140;                    // featured card's top inside the list at rest
+const S_START=.12, S_END=2.55;     // the flick
+const TAP=2.78;                    // finger lands
+const LIFT=2.98;                   // the badge comes forward
+const TX=600, TY=560;              // tap point on the card
+
+const pad=s=>String(s).padStart(2,"0");
+const K=LINEUP.length-1;
+const list=document.getElementById("list");
+const cards=LINEUP.map(c=>{
+  const el=document.createElement("div");
+  el.className="card"+(c.dark?" dark":"");
+  el.innerHTML=`<div class="cv" style="background-image:url(${c.img})"><div class="seat">Seat ${pad(c.s)}${c.a?" · "+c.a:""}</div></div>`;
+  list.appendChild(el);return {el,cv:el.firstChild};
+});
+const feat=cards[K].el;
+const mk=c=>{const i=document.createElement("i");i.className="tap "+c;i.style.left=TX+"px";i.style.top=TY+"px";feat.appendChild(i);return i};
+const dot=mk("dot"),r1=mk("ring"),r2=mk("ring r2");
+
+// ---- timing helpers ----
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const out=x=>1-Math.pow(1-x,3);
+const lerp=(a,b,k)=>a+(b-a)*k;
+
+// scroll position in cards: a thumb flick, quick to speed and a long glide,
+// with a hair of overshoot that settles before the tap
+function scroll(t){
+  const u=p(t,S_START,S_END);
+  const a=.16, e=3;                               // share of time speeding up; glide falloff
+  const A=e*a/(2*(1-a)+e*a);                      // distance covered by then, so speeds match
+  const f=u<a?A*(u/a)*(u/a) : A+(1-A)*(1-Math.pow(1-(u-a)/(1-a),e));
+  const over=.035*Math.sin(Math.PI*cl((t-S_END+.35)/.6))*(t>S_END-.35?1:0);
+  return K*f+over;
+}
+
+const nEl=document.getElementById("n"),blur=document.getElementById("mbk");
+let lastN=null;
+
+function frame(t){
+  const s=scroll(t);
+  const v=Math.abs(scroll(t+1/120)-scroll(t-1/120))*60*STEP; // px per second
+  const sd=Math.min(16,v/60*.22);                            // vertical motion blur
+  blur.setAttribute("stdDeviation",`0 ${sd.toFixed(2)}`);
+
+  const lift=ease(p(t,LIFT,LIFT+.7));
+  const press=t<TAP?0:Math.sin(Math.PI*p(t,TAP,TAP+.2));      // quick press-bounce
+  list.style.setProperty("--m",`${110*(1-lift)+.01}px`);       // the edge fade clears as it lifts
+  cards.forEach((c,i)=>{
+    const y=REST+(i-s)*STEP;
+    let sc=1,o=1,dy=0;
+    if(i===K){sc=(1-.035*press)*lerp(1,1.1,lift);dy=-70*lift}
+    else o=1-lift;
+    c.el.style.transform=`translateY(${y+dy}px) scale(${sc})`;
+    c.el.style.opacity=o;
+    c.el.style.zIndex=i===K?10:1;
+    c.cv.style.filter=sd>.4?"url(#mb)":"none";
+    c.cv.style.boxShadow=i===K?`0 4px 12px rgba(13,27,42,${.07+.05*lift}),0 ${50+40*lift}px ${100+60*lift}px -50px rgba(13,27,42,${.4+.15*lift})`:"";
+  });
+
+  // tap: a soft dot under the finger, then two rings
+  const d=p(t,TAP-.06,TAP+.7);
+  dot.style.opacity=t<TAP-.06?0:(d<.12?d/.12:1-out(p(d,.12,1)));
+  dot.style.transform=`translate(-50%,-50%) scale(${lerp(.7,1.15,out(d))})`;
+  const ring=(el,delay)=>{const k=p(t,TAP+delay,TAP+delay+.85);
+    el.style.opacity=k<=0?0:(1-out(k))*.95;
+    el.style.transform=`translate(-50%,-50%) scale(${lerp(1,11,out(k))})`};
+  ring(r1,0);ring(r2,.16);
+
+  // counter: ticks up as the finger lands
+  const n=t<TAP+.05?COUNT_FROM:COUNT_TO;
+  if(n!==lastN){nEl.innerHTML=`<b>${n}</b><span>/99</span>`;lastN=n}
+  const pop=Math.sin(Math.PI*p(t,TAP+.05,TAP+.4));
+  const b=nEl.firstChild;b.style.transform=`translateY(${-6*pop}px)`;b.style.color=pop>0?`color-mix(in srgb,var(--bluedeep) ${Math.round(pop*100)}%,var(--ink))`:"";
+}
+
+// ---- playback ----
+let t0=null,raf=null;
+function play(){
+  document.body.classList.add("recording");document.body.classList.remove("idle");
+  cancelAnimationFrame(raf);t0=null;
+  const step=now=>{if(t0===null)t0=now;const t=(now-t0)/1000;frame(Math.min(t,DUR));if(t<DUR)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+function fit(){
+  const s=Math.min(innerWidth/1080,innerHeight/1920);
+  document.getElementById("stage").style.transform=`translate(${(innerWidth-1080*s)/2}px,${(innerHeight-1920*s)/2}px) scale(${s})`;
+}
+addEventListener("resize",fit);fit();
+addEventListener("keydown",e=>{if(e.code==="Space"){e.preventDefault();play()}if(e.key==="h")document.body.classList.toggle("recording")});
+addEventListener("click",play);
+
+const q=new URLSearchParams(location.search),T=q.get("t");
+frame(T!==null?+T:0);
+if(T!==null)document.body.classList.add("recording");
+document.fonts.ready.then(()=>{if(q.get("auto")==="1")play()});
+</script>
+</body>
+</html>

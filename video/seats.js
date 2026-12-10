@@ -71,5 +71,11 @@ const SEATS={
   "a": "Climate",
   "dark": true,
   "img": "../img/badge-12-climate-trace.webp"
+ },
+ "13": {
+  "n": "Intercept",
+  "a": "Method",
+  "dark": true,
+  "img": "../img/badge-13-intercept.webp"
  }
 };

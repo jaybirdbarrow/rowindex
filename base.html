@@ -222,6 +222,7 @@ footer .fr{margin-left:auto;letter-spacing:.14em;text-transform:uppercase;font-s
 .tx-twelve-photo{background-image:url("/img/badge-09-twelve.webp");background-size:cover;background-position:center top}
 .tx-ted-photo{background-image:url("/img/badge-10-ted.webp");background-size:cover;background-position:center top}
 .tx-oxman-photo{background-image:url("/img/badge-11-oxman.webp");background-size:cover;background-position:center top}
+.tx-intercept-photo{background-image:url("/img/badge-13-intercept.webp");background-size:cover;background-position:center top}
 .tx-climate-trace-photo{background-image:url("/img/badge-12-climate-trace.webp");background-size:cover;background-position:center top}
 
 /* ---- tap feedback (touch screens): shockwave from the finger, press-bounce ---- */
@@ -765,13 +766,6 @@ body.notes .note{display:block}
 <section class="section" id="drops"><div class="wrap">
   <div class="shead"><span class="micro">Latest</span><h2>New to the list</h2><a class="right" href="#index">All 99 →</a></div>
   <div class="drops">
-    <a class="drop" data-go="org-ted">
-      <div class="cover photo tx-ted-photo">
-        <div class="seat">Seat 10 · Method</div>
-        <div class="wm"></div>
-      </div>
-      <div class="dropmeta"><span class="b">Seated</span><span class="r fut-line" data-seat="10"></span></div>
-    </a>
     <a class="drop" data-go="org-oxman">
       <div class="cover photo tx-oxman-photo">
         <div class="seat dark">Seat 11 · Climate</div>
@@ -785,6 +779,13 @@ body.notes .note{display:block}
         <div class="wm"></div>
       </div>
       <div class="dropmeta"><span class="b">Seated</span><span class="r fut-line" data-seat="12"></span></div>
+    </a>
+    <a class="drop" data-go="org-intercept">
+      <div class="cover photo tx-intercept-photo">
+        <div class="seat dark">Seat 13 · Method</div>
+        <div class="wm"></div>
+      </div>
+      <div class="dropmeta"><span class="b">Seated</span><span class="r fut-line" data-seat="13"></span></div>
     </a>
   </div>
 </div></section>
@@ -1256,6 +1257,42 @@ body.notes .note{display:block}
 </section>
 
 <!-- ============================================================ -->
+<!-- TEAM PAGE · SEAT 13 · INTERCEPT -->
+<!-- ============================================================ -->
+<section class="view" id="v-org-intercept">
+
+  <span class="orgback" data-go="index">&larr; The row99</span>
+
+  <div class="org-header">
+    <div class="cover tx-method org-cover-strip">
+      <div class="seat-badge">
+        <span class="b1">Seat</span>
+        <span class="b2">13</span>
+      </div>
+      <div class="org-name-block">
+        <h1>Intercept</h1>
+        <div class="chline">Arena 06 &middot; <a data-go="rooting" data-hash="method">Method</a></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="org-future fut-line" data-seat="13"></p>
+
+  <div class="org-body">
+    <div class="vid" data-video="/video/intercept.mp4" style="background-image:url(/img/badge-13-intercept.webp)">
+      <div class="pwrap">
+        <div class="pcircle"></div>
+        <div class="vlabel">The induction &middot; 104s</div>
+      </div>
+    </div>
+    <div class="org-col">
+      <div class="org-tags" data-seat="13"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
 <!-- VIEW · THE OUTCOMES (built at load from OUTCOMES) -->
 <!-- ============================================================ -->
 <section class="view" id="v-rooting">
@@ -1412,7 +1449,8 @@ const ROUTES = {
   "org-twelve":"/twelve",
   "org-ted":"/ted",
   "org-oxman":"/oxman",
-  "org-trace":"/climate-trace"
+  "org-trace":"/climate-trace",
+  "org-intercept":"/intercept"
 };
 const TITLES = {
   index:"row — the row99", rooting:"The outcomes · row99",
@@ -1567,7 +1605,8 @@ const SEATED={
  9:{n:"Twelve",b:"climate",dark:true},
  10:{n:"TED",b:"method"},
  11:{n:"Oxman",b:"climate",dark:true},
- 12:{n:"Climate TRACE",b:"climate",dark:true}
+ 12:{n:"Climate TRACE",b:"climate",dark:true},
+ 13:{n:"Intercept",b:"method",dark:true}
 };
 /* THE FUTURE LINES. Each one finishes "A world where…" and is written here only:
    the hero reel, the index cards, the drop cards and the team pages all read it.
@@ -1584,7 +1623,8 @@ const FUTURES=[
  {s:9, n:"Twelve", f:"jet fuel is made without drilling for oil"},
  {s:10, n:"TED", f:"an idea from anywhere can find the people who’ll build it"},
  {s:11, n:"Oxman", f:"what we build is grown, not stripped from the earth"},
- {s:12, n:"Climate TRACE", f:"you can look up what the factory down the road emits"}
+ {s:12, n:"Climate TRACE", f:"you can look up what the factory down the road emits"},
+ {s:13, n:"Intercept", f:"colds and flu stop going around every winter"}
 ];
 /* WHAT WE'RE ROOTING FOR. One list per arena. t = the seats tagged to that outcome
    (many-to-many, optional: a team doesn't need an outcome to be seated, and an
@@ -1626,7 +1666,7 @@ const OUTCOMES={
  method:[
   {n:"New institutions get built when the old ones stall", e:"When an existing institution isn't fit for a modern context, someone builds the replacement.", t:[1]},
   {n:"Money stops being the obstacle", e:"Lack of capital stops being the reason good work doesn't happen.", t:[1,2,7]},
-  {n:"Long shots get built", e:"Ideas too early or too risky for a normal budget get patient money and an honest test, and the ones that work get a path out of the lab.", t:[7]},
+  {n:"Long shots get built", e:"Ideas too early or too risky for a normal budget get patient money and an honest test, and the ones that work get a path out of the lab.", t:[7,13]},
   {n:"Talent finds the important work", e:"People have the visibility and financial incentive to work on the world's most important problems.", t:[3]}
  ]
 };
@@ -1642,7 +1682,8 @@ const ORGPAGE={
  9:"org-twelve",
  10:"org-ted",
  11:"org-oxman",
- 12:"org-trace"
+ 12:"org-trace",
+ 13:"org-intercept"
 };
 const IMGS={
  1:"/img/badge-01-helena.webp",
@@ -1656,7 +1697,8 @@ const IMGS={
  9:"/img/badge-09-twelve.webp",
  10:"/img/badge-10-ted.webp",
  11:"/img/badge-11-oxman.webp",
- 12:"/img/badge-12-climate-trace.webp"
+ 12:"/img/badge-12-climate-trace.webp",
+ 13:"/img/badge-13-intercept.webp"
 };
 
 const pad2 = n => String(n).padStart(2, "0");
